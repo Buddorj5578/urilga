@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Шинэ жилийн урилга</title>
+    <style>
+        /* Ерөнхий загвар */
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: radial-gradient(circle, #1a2a6c, #b21f1f, #fdbb2d);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: white;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* Цас орох эффект */
+        .snow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Урилгын карт */
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            max-width: 500px;
+            z-index: 2;
+            animation: fadeIn 2s ease-in;
+        }
+
+        h1 { font-size: 2.5em; margin-bottom: 10px; color: #fff; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+        h2 { color: #fdbb2d; margin-bottom: 20px; }
+        p { line-height: 1.6; font-size: 1.1em; }
+        
+        .info {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .location { color: #87ceeb; font-weight: bold; }
+        .date { color: #ff6b6b; font-weight: bold; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Жижиг чимэглэл */
+        .tree { font-size: 40px; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+    <canvas class="snow" id="snowCanvas"></canvas>
+
+    <div class="card">
+        <div class="tree">🎄✨🥂</div>
+        <h1>Happy New Year!</h1>
+        <h2>Дашбат болон Гантулгын гэр бүлд</h2>
+        <p>Хуучин оноо үдэж, шинэ оноо угтах баярт та бүхнийг урьж байна. Ирж буй он танай гэр бүлд аз жаргал, эрүүл энхийг хүсэн ерөөе.</p>
+        
+        <div class="info">
+            <p>📍 <strong>Хаана:</strong> <br><span class="location">Сонгинохайрхан дүүрэг, 19-р хороо, 96-27</span></p>
+            <p>📅 <strong>Хэзээ:</strong> <br><span class="date">12 дугаар сарын 31</span></p>
+        </div>
+        
+        <p style="margin-top: 20px; font-style: italic;">Та бүхнийг хүндэтгэн хүлээж байна.</p>
+    </div>
+
+    <script>
+        // Цас орох скрипт
+        const canvas = document.getElementById('snowCanvas');
+        const ctx = canvas.getContext('2d');
+        let width, height, snowflakes = [];
+
+        function init() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width;
+            canvas.height = height;
+            for (let i = 0; i < 150; i++) {
+                snowflakes.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    r: Math.random() * 4 + 1,
+                    d: Math.random() * 1
+                });
+            }
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, width, height);
+            ctx.fillStyle = "white";
+            ctx.beginPath();
+            for (let i = 0; i < snowflakes.length; i++) {
+                let f = snowflakes[i];
+                ctx.moveTo(f.x, f.y);
+                ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2, true);
+            }
+            ctx.fill();
+            move();
+        }
+
+        function move() {
+            for (let i = 0; i < snowflakes.length; i++) {
+                let f = snowflakes[i];
+                f.y += Math.pow(f.d, 2) + 1;
+                f.x += Math.sin(f.d) * 2;
+                if (f.y > height) {
+                    snowflakes[i] = { x: Math.random() * width, y: 0, r: f.r, d: f.d };
+                }
+            }
+        }
+
+        window.addEventListener('resize', init);
+        init();
+        setInterval(draw, 30);
+    </script>
+</body>
+</html>
